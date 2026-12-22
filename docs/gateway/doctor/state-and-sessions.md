@@ -66,6 +66,7 @@ index from the memory sources and may re-embed them. See
     - Missing historical session titles are filled from the first user request. Explicit names are kept; running, incognito, and native sub-agent sessions are skipped.
     - Surrounding whitespace is removed from historical task run IDs and child session keys. If distinct IDs would collide, Doctor changes nothing and reports the conflict.
     - Missing workspace metadata on managed-worktree sessions is restored.
+    - In earlier releases, automatic session cleanup could leave an empty row behind for an expired automation or sub-agent session whose transcript was in cold storage. `openclaw doctor` reports these rows, and `--fix` removes them and their cold-storage records, the same way current cleanup removes such sessions.
 
     **Unreadable or missing session sources**
 
